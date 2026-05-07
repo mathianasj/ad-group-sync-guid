@@ -41,6 +41,8 @@ Get-ADDomain | Select-Object DNSRoot,DistinguishedName,DomainMode | Format-List
 
 **Screenshot:** `04_domain_info.png`
 
+![Domain Information - Base DN](screenshots/powershell_v5/04_domain_info.png)
+
 **Example output:**
 ```
 DNSRoot           : example.com
@@ -70,6 +72,8 @@ Get-ADDomainController | Select-Object Name,HostName,IPv4Address | Format-List
 - `IPv4Address` → Can also use IP address if DNS is not available
 
 **Screenshot:** `05_domain_controllers.png`
+
+![Domain Controllers - LDAP URL](screenshots/powershell_v5/05_domain_controllers.png)
 
 **Example output:**
 ```
@@ -104,6 +108,8 @@ Get-ADUser Administrator -Properties * | Select-Object SamAccountName,Distinguis
 - `memberOf` → Group memberships (list of group DNs)
 
 **Screenshot:** `06_user_attributes.png`
+
+![User Attributes](screenshots/powershell_v5/06_user_attributes.png)
 
 **Example output:**
 ```
@@ -155,6 +161,8 @@ Get-ADGroup "Domain Admins" -Properties * | Select-Object Name,SamAccountName,Di
 
 **Screenshot:** `07_group_attributes.png`
 
+![Group Attributes](screenshots/powershell_v5/07_group_attributes.png)
+
 **Example output:**
 ```
 Name              : Domain Admins
@@ -198,6 +206,8 @@ Get-ADUser -Filter * | Select-Object Name,SamAccountName,Enabled | Format-Table 
 
 **Screenshot:** `08_all_users.png`
 
+![All Users List](screenshots/powershell_v5/08_all_users.png)
+
 **LDAP Filter examples:**
 ```
 # All users
@@ -225,6 +235,8 @@ Get-ADGroup -Filter * | Select-Object Name,GroupCategory,GroupScope | Format-Tab
 - `GroupScope`: DomainLocal, Global, Universal
 
 **Screenshot:** `09_all_groups.png`
+
+![All Groups List](screenshots/powershell_v5/09_all_groups.png)
 
 **LDAP Filter examples:**
 ```
@@ -254,6 +266,8 @@ Get-ADUser Administrator -Properties memberOf | Select-Object -ExpandProperty me
 
 **Screenshot:** `10_user_memberof.png`
 
+![User Group Memberships](screenshots/powershell_v5/10_user_memberof.png)
+
 **Example output:**
 ```
 CN=Domain Admins,CN=Users,DC=example,DC=com
@@ -278,6 +292,8 @@ Get-ADGroup "Domain Admins" -Properties member | Select-Object -ExpandProperty m
 
 **Screenshot:** `11_group_members.png`
 
+![Group Members](screenshots/powershell_v5/11_group_members.png)
+
 **Example output:**
 ```
 CN=Administrator,CN=Users,DC=example,DC=com
@@ -298,6 +314,8 @@ Get-NetTCPConnection -LocalPort 389,636 -State Listen -ErrorAction SilentlyConti
 - Verify both ports are listening
 
 **Screenshot:** `12_ldap_ports.png`
+
+![LDAP Ports](screenshots/powershell_v5/12_ldap_ports.png)
 
 **Example output:**
 ```
@@ -337,6 +355,8 @@ $cert | Select-Object Subject,Issuer,NotBefore,NotAfter,Thumbprint | Format-List
 
 **Screenshot:** `13_ldaps_cert_info.png`
 
+![LDAPS Certificate Information](screenshots/powershell_v5/13_ldaps_cert_info.png)
+
 ---
 
 ### 11. Export Certificate to PEM Format
@@ -361,6 +381,8 @@ Get-Content C:\ad-ca-cert.pem
 - This will be used to create a Kubernetes secret for the CA bundle
 
 **Screenshot:** `14_pem_certificate.png`
+
+![PEM Certificate Content](screenshots/powershell_v5/14_pem_certificate.png)
 
 **Example output:**
 ```
@@ -407,6 +429,8 @@ Get-Item C:\ad-ca-cert.* | Select-Object Name,Length,LastWriteTime | Format-Tabl
 
 **Screenshot:** `16_files_verified.png`
 
+![Exported Certificate Files](screenshots/powershell_v5/16_files_verified.png)
+
 **Example output:**
 ```
 Name            Length LastWriteTime
@@ -422,6 +446,8 @@ ad-ca-cert.pem    2022 5/7/2026 5:26:30 PM
 After running all commands, you'll have the following information:
 
 **Screenshot:** `15_configuration_summary.png`
+
+![GroupSync Configuration Summary](screenshots/powershell_v5/15_configuration_summary.png)
 
 ### LDAP Connection
 ```yaml
