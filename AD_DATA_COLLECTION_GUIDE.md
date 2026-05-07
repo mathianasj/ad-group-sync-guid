@@ -503,6 +503,10 @@ spec:
 
 ## Complete GroupSync CR Example
 
+**Important Filter Notes:**
+- **User filter** excludes disabled accounts - only syncs enabled users
+- **Group filter** only syncs groups with names starting with `OCP-` - **modify this to match your naming convention**
+
 ```yaml
 apiVersion: redhatcop.redhat.io/v1alpha1
 kind: GroupSync
@@ -531,6 +535,8 @@ spec:
           baseDN: "DC=example,DC=com"
           scope: "sub"
           derefAliases: "never"
+          # Filter: enabled users only (excludes disabled accounts)
+          # Remove the !(userAccountControl...) clause to include disabled users
           filter: "(&(objectClass=person)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))"
           attributes:
             id:
@@ -547,12 +553,39 @@ spec:
           baseDN: "DC=example,DC=com"
           scope: "sub"
           derefAliases: "never"
+          # Filter: ONLY groups with names starting with "OCP-"
+          # Change (cn=OCP-*) to match your group naming pattern
+          # Use (objectClass=group) to sync ALL groups
           filter: "(&(objectClass=group)(cn=OCP-*))"
           attributes:
             name:
               - cn
             members:
               - member
+```
+
+### Common Filter Variations
+
+**Sync all groups:**
+```yaml
+filter: "(objectClass=group)"
+```
+
+**Sync groups matching a pattern:**
+```yaml
+filter: "(&(objectClass=group)(cn=OpenShift-*))"  # Groups starting with "OpenShift-"
+filter: "(&(objectClass=group)(cn=*-OCP))"        # Groups ending with "-OCP"
+filter: "(&(objectClass=group)(description=*OpenShift*))"  # Groups with "OpenShift" in description
+```
+
+**Sync all users (including disabled):**
+```yaml
+filter: "(objectClass=person)"
+```
+
+**Sync users in a specific OU:**
+```yaml
+filter: "(&(objectClass=person)(ou=Engineering))"
 ```
 
 ---
