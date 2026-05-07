@@ -38,3 +38,13 @@ temp/
 
 # Logs
 *.log
+
+# Old/temporary screenshots in root screenshots directory
+screenshots/*.png
+screenshots/ad_*.png
+screenshots/gui_*.png
+screenshots/kb_*.png
+screenshots/step*.png
+
+# Test scripts
+test_*.sh
