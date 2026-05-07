@@ -1,0 +1,40 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Development scripts
+*.py
+*.ps1
+requirements.txt
+
+# Temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Old/temporary screenshot directories
+screenshots/final/
+screenshots/powershell/
+screenshots/powershell_v2/
+screenshots/powershell_v3/
+screenshots/powershell_v4/
+
+# Temporary directories
+tmp/
+temp/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
